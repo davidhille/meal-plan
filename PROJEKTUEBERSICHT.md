@@ -349,6 +349,7 @@ Neon Free enthält 100 CU-Stunden im Monat und suspendiert die Datenbank nach 5 
 
 ## 7. Bekannte Grenzen
 
+- **Knuspr geht derzeit nicht** (seit Dezember 2026): Knuspr verlangt beim Login eine Browser-Sicherheitsprüfung; Suche, Preise und Warenkorb sind dort nicht möglich.
 - **Knuspr und Picnic** nutzen inoffizielle Schnittstellen und können jederzeit ausfallen. Läuft die Picnic-Sitzung ab,
   muss neu verbunden werden (ggf. mit SMS-Code).
 - **Workers-AI-Kontingent** (Free: 10.000 Neurons/Tag) teilen sich KI-Rezepte und Bilder. Ist es aufgebraucht, kommen Bilder
