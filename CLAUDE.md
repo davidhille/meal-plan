@@ -206,6 +206,9 @@ optional `PIXABAY_API_KEY`, `PEXELS_API_KEY`. Nie ins Repo, nie in `wrangler.jso
   pausieren die Bild-KI-Anfragen bis Mitternacht UTC; Bilder kommen dann aus Fotodatenbanken.
 - **Knuspr/Picnic** sind reverse-engineert und können jederzeit brechen. Picnic-Login kann SMS-Code verlangen (zweistufig:
   `connect` → `verify`); gespeichert wird nur der Sitzungs-Token. Antworten defensiv lesen.
+- **Knuspr-Login blockiert (seit Dez. 2026):** `POST /services/frontend-service/login` verlangt ein Turnstile-Token und antwortet ohne mit
+  403 (Quelle: github.com/dvejsada/HA-RohlikCZ/issues/125). Nicht umgehen. Offizieller Weg ist der MCP-Server `https://mcp.knuspr.de/mcp`
+  (OAuth); laut github.com/uflo00/knuspr-recipes lässt er nur freigegebene Redirect-URIs zu, miyummy kann sich also voraussichtlich nicht selbst anbinden (nicht selbst geprüft).
 - **Chefkoch-Fotos nie im Worker laden:** `img.chefkoch-cdn.de` antwortet Cloudflare-Workers mit 403 (Cron wie Nutzeranfragen, am 24.10.2026
   belegt; Rezeptseiten von `www.chefkoch.de` lädt der Worker dagegen problemlos). Aus dem **Browser** klappt es: `fetch` mit CORS ist erlaubt
   (am 24.10.2026 von miyummy.com aus geprüft, HTTP 200) – **aber nur für bestimmte Zuschnitte**: `crop-160x120`, `240x300`, `600x400`, `720x480`, `960x640` haben CORS, der Zuschnitt der Rezeptseite (`960x540`) nicht (Browser: „Failed to fetch“), andere Größen liefern 400. Darum holt die App die Fotos (`chefkochPhotos.ts`, `fillChefkochPhotos`) und wählt den Zuschnitt über `lib/chefkochPhoto.ts` (`photoCandidates`).

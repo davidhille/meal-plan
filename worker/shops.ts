@@ -65,6 +65,11 @@ export async function knusprLogin(email: string, password: string): Promise<stri
   const headers = res.headers as Headers & { getSetCookie?: () => string[] };
   const cookies = headers.getSetCookie?.() ?? [];
   const cookieHeader = cookies.map((c: string) => c.split(";")[0]).join("; ") || res.headers.get("set-cookie") || "";
+  // Seit Dezember 2026 verlangt Knuspr beim Login eine Browser-Sicherheitsprüfung (Turnstile) und antwortet mit 403.
+  // Die Zugangsdaten sind dann nicht das Problem; die Prüfung wird bewusst nicht umgangen.
+  if (res.status === 403) {
+    throw new ShopError("Knuspr lässt die Anmeldung aus miyummy nicht mehr zu (neue Sicherheitsprüfung). Deine Zugangsdaten sind nicht das Problem.");
+  }
   if (!res.ok || !cookieHeader) throw new ShopError("Knuspr-Login fehlgeschlagen – bitte Zugangsdaten prüfen", "login_failed");
   return cookieHeader;
 }
